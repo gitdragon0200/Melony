@@ -1,0 +1,121 @@
+{
+  "project_info": {
+    "project_number": "149469902878",
+    "project_id": "melony-noir-202612",
+    "storage_bucket": "melony-noir-202612.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149469902878:android:080b8fc2c15c3f763d560f",
+        "android_client_info": {
+          "package_name": "com.dev.melony"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "149469902878-dje7s5423if2hr1srh8ae07havrnd4u4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dev.melony",
+            "certificate_hash": "a4b17f2daa1e92bf8c26de6823c14c7816b41109"
+          }
+        },
+        {
+          "client_id": "149469902878-13adah94rg4229d5djq5b6r750tabgse.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXWDQvBnaKSSFV0Wkf_zw97pHUNld9kws"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "149469902878-13adah94rg4229d5djq5b6r750tabgse.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149469902878:android:0e20ac5780fb199c3d560f",
+        "android_client_info": {
+          "package_name": "com.melony.music"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "149469902878-26asqp52rs0lfpo6qvgdkmfmsi6r8mup.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.melony.music",
+            "certificate_hash": "a4b17f2daa1e92bf8c26de6823c14c7816b41109"
+          }
+        },
+        {
+          "client_id": "149469902878-13adah94rg4229d5djq5b6r750tabgse.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXWDQvBnaKSSFV0Wkf_zw97pHUNld9kws"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "149469902878-13adah94rg4229d5djq5b6r750tabgse.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149469902878:android:705dc1a269e9c3e13d560f",
+        "android_client_info": {
+          "package_name": "com.melony.music.benchmark"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "149469902878-17tdfpkr1rdpaed0gaatee9r173o9kko.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.melony.music.benchmark",
+            "certificate_hash": "a4b17f2daa1e92bf8c26de6823c14c7816b41109"
+          }
+        },
+        {
+          "client_id": "149469902878-13adah94rg4229d5djq5b6r750tabgse.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXWDQvBnaKSSFV0Wkf_zw97pHUNld9kws"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "149469902878-13adah94rg4229d5djq5b6r750tabgse.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
