@@ -21,30 +21,56 @@ jobs:
         cache: gradle
 
     - name: Setup Secrets (Keystore & local.properties)
+      env:
+        LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+        LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+        LISTEN_TOGETHER_SERVER: ${{ secrets.LISTEN_TOGETHER_SERVER }}
+        ADDON_AUTH_SERVER: ${{ secrets.ADDON_AUTH_SERVER }}
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       run: |
-        echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}" > local.properties
-        echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}" >> local.properties
-        echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties
-        echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}" >> local.properties
-
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > bitchord-release.jks
         {
-          echo "storeFile=bitchord-release.jks"
-          echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}"
-          echo "keyAlias=${{ secrets.KEY_ALIAS }}"
-          echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
+          printf 'LASTFM_API_KEY=%s\n' "$LASTFM_API_KEY"
+          printf 'LASTFM_SECRET=%s\n' "$LASTFM_SECRET"
+          printf 'LISTEN_TOGETHER_SERVER=%s\n' "$LISTEN_TOGETHER_SERVER"
+          printf 'ADDON_AUTH_SERVER=%s\n' "$ADDON_AUTH_SERVER"
+        } > local.properties
+
+        CLEAN_KEYSTORE_BASE64="$(printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]')"
+        if [ -z "$CLEAN_KEYSTORE_BASE64" ]; then
+          echo "KEYSTORE_BASE64 secret is not set; building without release keystore (unsigned/fallback APKs)."
+          exit 0
+        fi
+
+        printf '%s' "$CLEAN_KEYSTORE_BASE64" | base64 -d > bitchord-release.jks
+        if [ ! -s bitchord-release.jks ]; then
+          echo "::error::Decoded bitchord-release.jks is empty. Re-export KEYSTORE_BASE64 from a valid keystore."
+          rm -f bitchord-release.jks
+          exit 1
+        fi
+
+        keytool -list -keystore bitchord-release.jks \
+          -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null
+
+        {
+          printf 'storeFile=bitchord-release.jks\n'
+          printf 'storePassword=%s\n' "$KEYSTORE_PASSWORD"
+          printf 'keyAlias=%s\n' "$KEY_ALIAS"
+          printf 'keyPassword=%s\n' "$KEY_PASSWORD"
         } > keystore.properties
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: Build Signed Prod Release APK
+    - name: Build Prod Release APKs
       run: ./gradlew assembleProdRelease
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: bitchord-prod-release-signed
+        name: melony-prod-release
         path: app/build/outputs/apk/prod/release/*.apk
 
     # Built by the same assembleProdRelease, with the same key. The watch app
@@ -53,7 +79,7 @@ jobs:
     - name: Upload Wear OS APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: bitchord-wear-prod-release-signed
+        name: melony-wear-prod-release
         path: wearos/build/outputs/apk/prod/release/*.apk
 
     # The same assembleProdRelease builds the TV app too, with the same key, so
@@ -61,6 +87,6 @@ jobs:
     - name: Upload Android TV APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: bitchord-tv-prod-release-signed
+        name: melony-tv-prod-release
         path: tv/build/outputs/apk/prod/release/*.apk
         if-no-files-found: error
